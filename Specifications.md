@@ -31,8 +31,8 @@ All structures are defined with INodes to allow the implementation to parse the 
 |--------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
 | Annotation   | `0x0000`                                                          | The annotation to tell the implementation that it's reading an INode               |
 | Structure    | `0x0000` or [Structure](#structure)                               | A structure definition for the provided entries, if it's `0x0000` it's referring to other INodes            |
-| Entry Name   | [String](#string) or [WString](#string) or [Integer](#data_types) | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
-| Entry Offset | [Integer](#data_types)                                            | The offset of the entry relative to this                                           |
+| Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types) | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
+| Entry Offset | [Integer](#data-types)                                            | The offset of the entry relative to this                                           |
 | etc...       | N.A.                                                              | A repeat of the previous 2 fields                                                  |
 
 ## Structure
@@ -42,9 +42,9 @@ Every INode can have a structure definition which specifies the structure of the
 | Field      | Type                                                              | Description                                                             |
 |------------|-------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Annotation | `0x0002`                                                          | The annotation to tell the implementation that it's reading a structure |
-| Length     | [Integer](#data_types)                                            | The amount of fields in the structure                                   |
+| Length     | [Integer](#data-types)                                            | The amount of fields in the structure                                   |
 | Field name | [String](#string) or [WString](#string)                           | The name of the object field                                            |
-| Field Type | [Any annotation](#data_types) as flags or [Structure](#structure) | The type flags of the field with a full structure definition if needed. Structures and arrays have to be annotated on a separate set of bytes. If it's an overloaded structure, simply follow up the structure definition with another structure annotation and definition. If the type contains an array, then the array annotation has to be followed up with a dedicated field type |
+| Field Type | [Any annotation](#data-types) as flags or [Structure](#structure) | The type flags of the field with a full structure definition if needed. Structures and arrays have to be annotated on a separate set of bytes. If it's an overloaded structure, simply follow up the structure definition with another structure annotation and definition. If the type contains an array, then the array annotation has to be followed up with a dedicated field type |
 | etc...     | N.A.                                                               | A repeat of the previous 2 fields                                      |
 
 ## Array
@@ -54,7 +54,7 @@ Arrays are used as tuples by every data block to save the data in a more efficie
 | Field      | Type                                   | Description                                                                         |
 |------------|----------------------------------------|-------------------------------------------------------------------------------------|
 | Annotation | `0x0004`                               | The annotation to tell the implementation that it's reading an array                |
-| Length     | [Integer](#data_types)                 | The amount of entries in the array                                                  |
+| Length     | [Integer](#data-types)                 | The amount of entries in the array                                                  |
 | Entries... | N.A.                                   | The annotated entries. If the contents is an object, it should be stored as a tuple |
 
 ## String
@@ -64,8 +64,8 @@ Strings are used to save a list of chars in the database. This can either be a W
 | Field      | Type                                                    | Description                                                          |
 |------------|---------------------------------------------------------|----------------------------------------------------------------------|
 | Annotation | `0x0008` or `0x0010`                                    | The annotation to tell the implementation that it's reading a string |
-| Length     | [Integer](#data_types)                                  | The amount of chars in the string                                    |
-| Chars...   | [Char](#data_types) or [WChar](#data_types) unannotated | The chars in the string                                              |
+| Length     | [Integer](#data-types)                                  | The amount of chars in the string                                    |
+| Chars...   | [Char](#data-types) or [WChar](#data-types) unannotated | The chars in the string                                              |
 
 ## DB Info
 
@@ -74,9 +74,9 @@ The binary file starts with a data block containing information about the databa
 | Field              | Type                               | Description                                                                  |
 |--------------------|------------------------------------|------------------------------------------------------------------------------|
 | Annotations        | `0x11DE784A`                       | The magic number (possibly?) telling the implementation that it's a database |
-| Version            | [Integer](#data_types) unannotated | The version of the database                                                  |
-| Creation timestamp | [Long](#data_types) unannotated    | The UNIX timestamp representing the creation date                            |
-| Edit timestamp     | [Long](#data_types) unannotated    | The UNIX timestamp representing the last edit date                           |
+| Version            | [Integer](#data-types) unannotated | The version of the database                                                  |
+| Creation timestamp | [Long](#data-types) unannotated    | The UNIX timestamp representing the creation date                            |
+| Edit timestamp     | [Long](#data-types) unannotated    | The UNIX timestamp representing the last edit date                           |
 
 ## Base File
 
@@ -84,5 +84,5 @@ The binary file is expected to have a specific base structure so that the implem
 
 | Field      | Type                                    | Description                                                                |
 |------------|-----------------------------------------|----------------------------------------------------------------------------|
-| DB Info    | [DB Info](#db_info)                     | The first block in the file containing some essential database info        |
+| DB Info    | [DB Info](#db-info)                     | The first block in the file containing some essential database info        |
 | Base INode | [INode](#inode) with structure `0x0000` | The INode that points to INodes containing info about the saved structures |
