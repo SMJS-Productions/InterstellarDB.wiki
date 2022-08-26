@@ -71,7 +71,7 @@ The binary file starts with a data block containing information about the databa
 
 | Field              | Type                               | Description                                                                  |
 |--------------------|------------------------------------|------------------------------------------------------------------------------|
-| Annotations        | `0x11DE784A`                       | The magic number (possibly?) telling the implementation that it's a database |
+| Annotation         | `0x11DE784A`                       | The magic number (possibly?) telling the implementation that it's a database |
 | Version            | [Integer](#data-types) unannotated | The version of the database                                                  |
 | Creation timestamp | [Long](#data-types) unannotated    | The UNIX timestamp representing the creation date                            |
 | Edit timestamp     | [Long](#data-types) unannotated    | The UNIX timestamp representing the last edit date                           |
