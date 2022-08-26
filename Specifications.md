@@ -2,7 +2,7 @@ InterstellarDB comes with a pre-defined binary structure which saves the structu
 
 ## Data Types
 
-All binary data blocks are annotated by 2 bytes that represents the type of data, these bytes are handled as binary flags and can be merged together in specific situations to annotate differing types.
+All binary data blocks are annotated by 2 bytes that represents the type of data, these bytes are handled as binary flags and can be merged together in specific situations to annotate differing types. All numeric types use the little endian format.
 
 | Type                        | Byte     | Length  |
 |-----------------------------|----------|---------|
