@@ -4,4 +4,6 @@ Welcome to InterstellarDB, a document based database based on the private NeroDB
 
 ## Table Of Contents
 
+* [[Specifications]]
+
 <!-- TODO: Add more docs -->
