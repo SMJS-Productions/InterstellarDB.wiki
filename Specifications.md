@@ -1,5 +1,3 @@
-# Specifications
-
 InterstellarDB comes with a pre-defined binary structure which saves the structures and entries in a system similar to UNIX INodes.
 
 ## Data Types
