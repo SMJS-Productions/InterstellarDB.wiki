@@ -28,7 +28,7 @@ All structures are defined with INodes to allow the implementation to parse the 
 | Field        | Type                                        | Description                                                                                              |
 |--------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
 | Annotation   | `0x0000`                                                          | The annotation to tell the implementation that it's reading an INode               |
-| Structure    | `0x0000` or [Structure](#structure)                               | A structure definition for the provided entries, if it's `0x0000` it's referring to other INodes            |
+| Structure    | [Structure](#structure) (optional)                                | A structure definition for the provided entries, if it's left empty it's referring to other INodes         |
 | Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types) | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
 | Entry Offset | [Integer](#data-types)                                            | The offset of the entry relative to this                                           |
 | etc...       | N.A.                                                              | A repeat of the previous 2 fields                                                  |
@@ -83,4 +83,4 @@ The binary file is expected to have a specific base structure so that the implem
 | Field      | Type                                    | Description                                                                |
 |------------|-----------------------------------------|----------------------------------------------------------------------------|
 | DB Info    | [DB Info](#db-info)                     | The first block in the file containing some essential database info        |
-| Base INode | [INode](#inode) with structure `0x0000` | The INode that points to INodes containing info about the saved structures |
+| Base INode | [INode](#inode) with no structure       | The INode that points to INodes containing info about the saved structures |
