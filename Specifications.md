@@ -2,37 +2,37 @@ InterstellarDB comes with a pre-defined binary structure which saves the structu
 
 ## Data Types
 
-All binary data blocks are annotated by 2 bytes that represents the type of data, these bytes are handled as binary flags and can be merged together in specific situations to annotate differing types. All numeric types use the little endian format.
+All binary data blocks are annotated by 2 bytes that represents the type of data, these bytes are handled as binary flags and can be merged together in specific situations to annotate differing types. All numeric types use the big endian format.
 
-| Type                        | Byte     | Length  |
-|-----------------------------|----------|---------|
-| [INode](#inode)             | `0x0000` | N.A.    |
-| NULL                        | `0x0001` | N.A.    |
-| [Structure](#structure)     | `0x0002` | N.A.    |
-| [Array](#array)             | `0x0004` | N.A.    |
-| [String](#string)           | `0x0008` | N.A.    |
-| [WString](#string)          | `0x0010` | N.A.    |
-| Bool                        | `0x0020` | 1 Byte  |
-| Char                        | `0x0040` | 1 Byte  |
-| WChar                       | `0x0080` | 2 Bytes |
-| Short                       | `0x0100` | 2 Bytes |
-| Integer                     | `0x0200` | 4 Bytes |
-| Float                       | `0x0400` | 4 Bytes |
-| Long                        | `0x0800` | 8 Bytes |
-| Double                      | `0x1000` | 8 Bytes |
+| Type                    | Byte     | Length  |
+|-------------------------|----------|---------|
+| [INode](#inode)         | `0x0000` | N.A.    |
+| NULL                    | `0x0001` | N.A.    |
+| [Structure](#structure) | `0x0002` | N.A.    |
+| [Array](#array)         | `0x0004` | N.A.    |
+| [String](#string)       | `0x0008` | N.A.    |
+| [WString](#string)      | `0x0010` | N.A.    |
+| Bool                    | `0x0020` | 1 Byte  |
+| Char                    | `0x0040` | 1 Byte  |
+| WChar                   | `0x0080` | 2 Bytes |
+| Short                   | `0x0100` | 2 Bytes |
+| Integer                 | `0x0200` | 4 Bytes |
+| Float                   | `0x0400` | 4 Bytes |
+| Long                    | `0x0800` | 8 Bytes |
+| Double                  | `0x1000` | 8 Bytes |
 
 ## INode
 
 All structures are defined with INodes to allow the implementation to parse the requested data blocks without having to read the entire binary file.
 
-| Field        | Type                                        | Description                                                                                              |
-|--------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| Annotation   | `0x0000`                                                          | The annotation to tell the implementation that it's reading an INode               |
+| Field        | Type                                                              | Description                                                          |
+|--------------|-------------------------------------------------------------------|----------------------------------------------------------------------|
+| Annotation   | `0x0000`                                                          | The annotation to tell the implementation that it's reading an INode |
 | Structure    | [Structure](#structure) (optional)                                | A structure definition for the provided entries, if it's left empty it's referring to other INodes         |
-| Length       | [Integer](#data-types)                                            | The amount of fields in the INode                                                  |
+| Length       | [Integer](#data-types)                                            | The amount of entries in the INode                                   |
 | Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types) | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
-| Entry Offset | [Integer](#data-types)                                            | The offset of the entry relative to the end of this field                          |
-| etc...       | N.A.                                                              | A repeat of the previous 2 fields                                                  |
+| Entry Offset | [Integer](#data-types)                                            | The offset of the entry relative to the end of this field            |
+| etc...       | N.A.                                                              | A repeat of the previous 2 fields                                    |
 
 ## Structure
 
@@ -41,7 +41,7 @@ Every INode can have a structure definition which specifies the structure of the
 | Field      | Type                                                              | Description                                                             |
 |------------|-------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Annotation | `0x0002`                                                          | The annotation to tell the implementation that it's reading a structure |
-| Length     | [Integer](#data-types)                                            | The amount of fields in the structure                                   |
+| Length     | [Integer](#data-types)                                            | The amount of entries in the structure                                  |
 | Field name | [String](#string) or [WString](#string)                           | The name of the object field                                            |
 | Field Type | [Any annotation](#data-types) as flags or [Structure](#structure) | The type flags of the field with a full structure definition if needed. Structures and arrays have to be annotated on a separate set of bytes. If it's an overloaded structure, simply follow up the structure definition with another structure annotation and definition. If the type contains an array, then the array annotation has to be followed up with a dedicated field type |
 | etc...     | N.A.                                                               | A repeat of the previous 2 fields                                      |
@@ -50,11 +50,11 @@ Every INode can have a structure definition which specifies the structure of the
 
 Arrays are used as tuples by every data block to save the data in a more efficient way. However, a data block can contain multiple arrays. A INode can also have an array as structure definition.
 
-| Field      | Type                                   | Description                                                                         |
-|------------|----------------------------------------|-------------------------------------------------------------------------------------|
-| Annotation | `0x0004`                               | The annotation to tell the implementation that it's reading an array                |
-| Length     | [Integer](#data-types)                 | The amount of entries in the array                                                  |
-| Entries... | N.A.                                   | The annotated entries. If the contents is an object, it should be stored as a tuple |
+| Field      | Type                   | Description                                                                         |
+|------------|------------------------|-------------------------------------------------------------------------------------|
+| Annotation | `0x0004`               | The annotation to tell the implementation that it's reading an array                |
+| Length     | [Integer](#data-types) | The amount of entries in the array                                                  |
+| Entries... | N.A.                   | The annotated entries. If the contents is an object, it should be stored as a tuple |
 
 ## String
 
@@ -81,7 +81,7 @@ The binary file starts with a data block containing information about the databa
 
 The binary file is expected to have a specific base structure so that the implementation can properly read the file.
 
-| Field      | Type                                    | Description                                                                |
-|------------|-----------------------------------------|----------------------------------------------------------------------------|
-| DB Info    | [DB Info](#db-info)                     | The first block in the file containing some essential database info        |
-| Base INode | [INode](#inode) with no structure       | The INode that points to INodes containing info about the saved structures |
+| Field      | Type                              | Description                                                                |
+|------------|-----------------------------------|----------------------------------------------------------------------------|
+| DB Info    | [DB Info](#db-info)               | The first block in the file containing some essential database info        |
+| Base INode | [INode](#inode) with no structure | The INode that points to INodes containing info about the saved structures |
