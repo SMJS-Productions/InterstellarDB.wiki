@@ -48,7 +48,7 @@ Every INode can have a structure definition which specifies the structure of the
 
 ## Array
 
-Arrays are used as tuples by every data block to save the data in a more efficient way. However, a data block can contain multiple arrays. A INode can also have an array as structure definition.
+Arrays are used as tuples by every data block to save the data in a more efficient way. However, a data block can contain multiple arrays. An INode can also have an array as structure definition.
 
 | Field      | Type                   | Description                                                                         |
 |------------|------------------------|-------------------------------------------------------------------------------------|
@@ -76,6 +76,10 @@ The binary file starts with a data block containing information about the databa
 | Version            | [Integer](#data-types) unannotated | The version of the database                                                  |
 | Creation timestamp | [Long](#data-types) unannotated    | The UNIX timestamp representing the creation date                            |
 | Edit timestamp     | [Long](#data-types) unannotated    | The UNIX timestamp representing the last edit date                           |
+
+## Data Tuple
+
+Just like an [array](#array) this data block consists of an array annotation, annotated length integer and annotated entries. These blocks are interpreted to follow the order of the [structure](#structure) fields. If the structure has nested structures or arrays, simply annotate them accordingly with a length field, however, populate them as a tuple without specifying field names.
 
 ## Base File
 
