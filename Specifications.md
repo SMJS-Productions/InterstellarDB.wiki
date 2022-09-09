@@ -25,14 +25,14 @@ All binary data blocks are annotated by 2 bytes that represents the type of data
 
 All structures are defined with INodes to allow the implementation to parse the requested data blocks without having to read the entire binary file.
 
-| Field        | Type                                                              | Description                                                          |
-|--------------|-------------------------------------------------------------------|----------------------------------------------------------------------|
-| Annotation   | `0x0000`                                                          | The annotation to tell the implementation that it's reading an INode |
-| Structure    | [Structure](#structure) (optional)                                | A structure definition for the provided entries, if it's left empty it's referring to other INodes         |
-| Length       | [Integer](#data-types)                                            | The amount of entries in the INode                                   |
-| Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types) | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
-| Entry Offset | [Integer](#data-types)                                            | The offset of the entry relative to the end of this field            |
-| etc...       | N.A.                                                              | A repeat of the previous 2 fields                                    |
+| Field        | Type                                                                       | Description                                                          |
+|--------------|----------------------------------------------------------------------------|----------------------------------------------------------------------|
+| Annotation   | `0x0000`                                                                   | The annotation to tell the implementation that it's reading an INode |
+| Structure    | [Structure](#structure) (optional)                                         | A structure definition for the provided entries, if it's left empty it's referring to other INodes         |
+| Length       | [Integer](#data-types)                                                     | The amount of entries in the INode                                   |
+| Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types)          | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
+| Entry Offset | [Integer](#data-types) or [Long](#data-types) (based on the 64-bit option) | The offset of the entry relative to the end of this field            |
+| etc...       | N.A.                                                                       | A repeat of the previous 2 fields                                    |
 
 ## Structure
 
@@ -74,6 +74,7 @@ The binary file starts with a data block containing information about the databa
 |--------------------|------------------------------------|------------------------------------------------------------------------------|
 | Annotation         | `0x11DE784A`                       | The magic number (possibly?) telling the implementation that it's a database |
 | Version            | [Integer](#data-types) unannotated | The version of the database                                                  |
+| 64-Bit             | [Bool](#data-types) unannotated    | Whether the pointers in the database are 64-bit or not                       |
 | Creation timestamp | [Long](#data-types) unannotated    | The UNIX timestamp representing the creation date                            |
 | Edit timestamp     | [Long](#data-types) unannotated    | The UNIX timestamp representing the last edit date                           |
 
