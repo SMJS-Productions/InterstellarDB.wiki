@@ -28,7 +28,7 @@ All structures are defined with INodes to allow the implementation to parse the 
 | Field        | Type                                                                       | Description                                                          |
 |--------------|----------------------------------------------------------------------------|----------------------------------------------------------------------|
 | Annotation   | `0x0000`                                                                   | The annotation to tell the implementation that it's reading an INode |
-| Structure    | [Structure](#structure) (optional)                                         | A structure definition for the provided entries, if it's left empty it's referring to other INodes         |
+| Structure    | [Structure](#structure) (optional)                                         | A structure definition for the provided entries, if it's left empty it's referring to other INodes       |
 | Length       | [Integer](#data-types)                                                     | The amount of entries in the INode                                   |
 | Entry Name   | [String](#string) or [WString](#string) or [Integer](#data-types)          | The name or index representing the entry. If the structure is an INode the entry name has to be a string |
 | Entry Offset | [Integer](#data-types) or [Long](#data-types) (based on the 64-bit option) | The offset of the entry relative to the end of this field            |
